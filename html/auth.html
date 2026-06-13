@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicPulse - Premium Secure Access</title>
+    <!-- External Libraries Aur Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- ========================================== -->
+    <!--          CSS STYLING START HERE            -->
+    <!-- ========================================== -->
+    <style>
+        /* [THEME COLORS] Poore page ke main colors yahan define hain */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 50%, #1e1b4b 100%); /* Main background color */
+            --panel-bg: rgba(17, 24, 39, 0.7); /* Transparent card background */
+            --border-glow: rgba(56, 189, 248, 0.15); /* Input glow color */
+            --accent-blue: #38bdf8; /* Highlight blue color */
+            --accent-hover: #0284c7; /* Button hover color */
+            --text-main: #f8fafc; /* Main white text */
+            --text-muted: #94a3b8; /* Dim grey text */
+        }
+
+        /* [BODY DESIGN] Poore page ki structural alignment */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center; /* Form ko vertically center karne ke liye */
+            justify-content: center; /* Form ko horizontally center karne ke liye */
+            padding: 20px;
+            color: var(--text-main);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* [BACKGROUND BLOBS] Piche jo do glowing circles (lights) nazar aa rahi hain unki styling */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.12);
+            filter: blur(80px); /* Lights ko smooth blur karne ke liye */
+            z-index: -1; /* Taake light text ke piche rahe */
+        }
+        body::before { top: 10%; left: 15%; background: rgba(99, 102, 241, 0.15); }
+        body::after { bottom: 10%; right: 15%; background: rgba(14, 165, 233, 0.12); }
+
+        /* [MAIN CARD] Beech wala main dabba jismein forms hain */
+        .auth-container {
+            background: var(--panel-bg);
+            backdrop-filter: blur(20px); /* Glassmorphism blur effect */
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 460px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08); /* Barik glass border */
+            transition: all 0.4s ease;
+        }
+
+        /* [HEADER] Logo aur description area */
+        .auth-header {
+            padding: 40px 35px 25px 35px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* [BRAND LOGO] CivicPulse text ka gradient style */
+        .auth-brand {
+            font-weight: 800;
+            font-size: 2rem;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* [TABS BUTTONS] Sign In aur New Profile ke buttons ka dabba */
+        .nav-tabs-custom {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px;
+            margin: 20px 30px 0 30px;
+            border-radius: 12px;
+            display: flex;
+        }
+
+        .nav-tabs-custom .nav-item {
+            flex: 1;
+        }
+
+        /* Active aur Inactive tabs ki styling */
+        .nav-tabs-custom .nav-link {
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 10px;
+            background: transparent;
+            width: 100%;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-tabs-custom .nav-link.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* [FORM BODY] Inputs ka padding area */
+        .auth-body {
+            padding: 30px 35px 40px 35px;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        /* [INPUT FIELDS] Beautiful custom transparent dark inputs */
+        .input-group-custom {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Input field par click karte waqt blue glow effect */
+        .input-group-custom:focus-within {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Input ke sath wale icons */
+        .input-icon {
+            padding: 12px 15px;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-group-custom:focus-within .input-icon {
+            color: var(--accent-blue);
+        }
+
+        .form-control-custom {
+            background: transparent !important;
+            border: none !important;
+            color: #fff !important;
+            padding: 12px 10px 12px 0;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        .form-control-custom:focus {
+            box-shadow: none;
+            outline: none;
+        }
+
+        .form-control-custom::placeholder {
+            color: #475569;
+        }
+
+        /* [EYE BUTTON] Password dekhne/chupane wala icon button */
+        .btn-visibility {
+            background: transparent;
+            border: none;
+            color: #64748b;
+            padding: 0 15px;
+            transition: color 0.2s;
+        }
+        .btn-visibility:hover { color: #fff; }
+
+        /* [MAIN SUBMIT BUTTON] Gradient dynamic button */
+        .btn-auth {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #4f46e5 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px -5px rgba(56, 189, 248, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-auth:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px -5px rgba(56, 189, 248, 0.4);
+        }
+
+        /* [ERROR MSGS] Red alert labels jo wrong details par aate hain */
+        .error-feedback {
+            font-size: 0.78rem;
+            color: #f87171;
+            margin-top: 6px;
+            display: none; /* Default hidden hota hai */
+            font-weight: 500;
+        }
+
+        /* [PASSWORD STRENGTH] Password niche line indicator */
+        .password-strength {
+            height: 5px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            margin-top: 10px;
+            overflow: hidden;
+            display: none;
+        }
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: all 0.4s ease;
+        }
+
+        /* Footer link styling */
+        .back-to-home {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .back-to-home a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .back-to-home a:hover { color: var(--accent-blue); }
+    </style>
+</head>
+<body>
+
+    <div class="d-flex flex-column align-items-center w-100">
+        <div class="auth-container">
+            
+            <!-- ====== CARD HEADER START ====== -->
+            <div class="auth-header">
+                <div class="auth-brand">
+                    <i class="fa-solid fa-square-poll-horizontal"></i> CivicPulse
+                </div>
+                <p class="mb-0 text-light small mt-2">Karachi Citizen Portal — Secure Access Vault</p>
+            </div>
+            <!-- ====== CARD HEADER END ====== -->
+
+            <!-- ====== SIGN-IN & SIGN-UP TABS SWITCHER START ====== -->
+            <ul class="nav nav-tabs nav-tabs-custom" id="authTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-panel" type="button" role="tab">
+                        <i class="fa-solid fa-lock me-1"></i> Sign In
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="signup-tab" data-bs-toggle="tab" data-bs-target="#signup-panel" type="button" role="tab">
+                        <i class="fa-solid fa-user-plus me-1"></i> New Profile
+                    </button>
+                </li>
+            </ul>
+            <!-- ====== TABS SWITCHER END ====== -->
+
+            <!-- ====== FORMS CONTAINER AREA START ====== -->
+            <div class="tab-content auth-body" id="authTabsContent">
+                
+                <!-- ========================================== -->
+                <!-- 1. LOGIN FORM PANEL START                  -->
+                <!-- ========================================== -->
+                <div class="tab-pane fade show active" id="login-panel" role="tabpanel">
+                    <form id="loginForm" novalidate>
+                        
+                        <!-- Email Input -->
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <div class="input-group-custom">
+                                <div class="input-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <input type="email" class="form-control-custom" id="loginEmail" placeholder="Enter your email" required>
+                            </div>
+                            <div class="error-feedback" id="loginEmailErr">Please enter a valid active email address.</div>
+                        </div>
+
+                        <!-- Password Input -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label class="form-label mb-0">Password</label>
+                                <a href="#" class="text-decoration-none small text-light hover:text-white" onclick="alert('Simulation: In real project this sends a secure key reset token.')">Forgot?</a>
+                            </div>
+                            <div class="input-group-custom">
+                                <div class="input-icon"><i class="fa-solid fa-key"></i></div>
+                                <input type="password" class="form-control-custom" id="loginPassword" placeholder="Enter your password" required>
+                                <button class="btn-visibility" type="button" onclick="togglePasswordVisibility('loginPassword')">
+                                    <i class="fa-solid fa-eye" id="loginPasswordEye"></i>
+                                </button>
+                            </div>
+                            <div class="error-feedback" id="loginPassErr">Password field cannot be empty.</div>
+                        </div>
+
+                        <!-- Sign In Submit Button -->
+                        <button type="submit" class="btn btn-auth w-100">Secure Sign In <i class="fa-solid fa-arrow-right-to-bracket ms-1"></i></button>
+                    </form>
+                </div>
+                <!-- LOGIN FORM PANEL END -->
+
+
+                <!-- ========================================== -->
+                <!-- 2. SIGNUP FORM PANEL START                 -->
+                <!-- ========================================== -->
+                <div class="tab-pane fade" id="signup-panel" role="tabpanel">
+                    <form id="signupForm" novalidate>
+                        
+                        <!-- Full Name Input -->
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <div class="input-group-custom">
+                                <div class="input-icon"><i class="fa-solid fa-user"></i></div>
+                                <input type="text" class="form-control-custom" id="signupName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="error-feedback" id="signupNameErr">Name must contain letters/spaces only (Min 3 chars).</div>
+                        </div>
+
+                        <!-- Email Input -->
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <div class="input-group-custom">
+                                <div class="input-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <input type="email" class="form-control-custom" id="signupEmail" placeholder="Enter your email" required>
+                            </div>
+                            <div class="error-feedback" id="signupEmailErr">Enter a valid email layout (e.g. name@domain.com).</div>
+                        </div>
+
+                        <!-- Mobile Number Input -->
+                        <div class="mb-3">
+                            <label class="form-label">Mobile Number</label>
+                            <div class="input-group-custom">
+                                <div class="input-icon"><i class="fa-solid fa-phone"></i></div>
+                                <input type="text" class="form-control-custom" id="signupPhone" placeholder="Enter your phone number" maxlength="11" required>
+                            </div>
+                            <div class="error-feedback" id="signupPhoneErr">Enter a valid 11-digit mobile starting with 03.</div>
+                        </div>
+
+                        <!-- Password Input With Strength Bar -->
+                        <div class="mb-3">
+                            <label class="form-label">Create Vault Password</label>
+                            <div class="input-group-custom">
+                                <div class="input-icon"><i class="fa-solid fa-lock"></i></div>
+                                <input type="password" class="form-control-custom" id="signupPassword" placeholder="Min 8 characters required" required>
+                                <button class="btn-visibility" type="button" onclick="togglePasswordVisibility('signupPassword')">
+                                    <i class="fa-solid fa-eye" id="signupPasswordEye"></i>
+                                </button>
+                            </div>
+                            <!-- Live Strength Color Bar Container -->
+                            <div class="password-strength" id="strengthContainer">
+                                <div class="password-strength-bar" id="strengthBar"></div>
+                            </div>
+                            <div class="error-feedback" id="signupPassErr">Must include 1 Uppercase, 1 Number, and 1 Symbol.</div>
+                        </div>
+
+                        <!-- Register Submit Button -->
+                        <button type="submit" class="btn btn-auth w-100">Initialize Citizen Account <i class="fa-solid fa-user-shield ms-1"></i></button>
+                    </form>
+                </div>
+                <!-- SIGNUP FORM PANEL END -->
+
+            </div>
+            <!-- ====== FORMS CONTAINER AREA END ====== -->
+             
+        </div>
+
+        <!-- Dashboard Link Outside Card -->
+        <div class="back-to-home">
+            <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Return to Main Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap Javascript Bundle Link -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- ========================================== -->
+    <!--       JAVASCRIPT APP LOGIC ENGINE START    -->
+    <!-- ========================================== -->
+    <script>
+        /* [TAB REDIRECT DETECTOR] Agar home page se koi direct Signup dabaye toh automatic tab change hoga */
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if(urlParams.get('tab') === 'signup') {
+                new bootstrap.Tab(document.querySelector('#signup-tab')).show();
+            }
+        });
+
+        /* [EYE TOGGLE FUNCTION] Password ko show aur hide karne ka logic */
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            const eyeIcon = document.getElementById(inputId + 'Eye');
+            if (input.type === "password") {
+                input.type = "text";
+                eyeIcon.className = "fa-solid fa-eye-slash"; // Eye slash icon change
+            } else {
+                input.type = "password";
+                eyeIcon.className = "fa-solid fa-eye"; // Normal eye icon back
+            }
+        }
+
+        /* [SECURITY HASH FUNCTION] Password ko LocalStorage mein hamesha encrypt/hash kar ke save karne ka algorithm */
+        function hashPassword(password) {
+            let hash = 0;
+            for (let i = 0; i < password.length; i++) {
+                hash = ((hash << 5) - hash) + password.charCodeAt(i);
+                hash = hash & hash; 
+            }
+            return "cp_vault_secure_hash_" + Math.abs(hash).toString(16); // Hash string text return karega
+        }
+
+        /* [VALIDATION REGEX PATTERNS] Inputs ko check karne ke strict patterns (Rules) */
+        const regexPatterns = {
+            name: /^[a-zA-Z\s]{3,40}$/, // No numbers allowed, min 3, max 40 letters
+            email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, // Proper layout user@domain.com
+            phone: /^03[0-9]{9}$/, // 11 digits starting strictly with 03
+            passwordStrength: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{8,}$/ // Complex pattern (1 upper, 1 small, 1 digit, 1 symbol, min 8 long)
+        };
+
+        /* [LIVE TYPING RESTRICTIONS] Input fields mein galat characters real-time block karne ka code */
+        document.getElementById('signupName').addEventListener('input', function() {
+            this.value = this.value.replace(/[^a-zA-Z\s]/g, ''); // Name mein numbers type hi nahi hone dega
+        });
+
+        document.getElementById('signupPhone').addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, ''); // Phone wale box mein ABCD type nahi ho sakti
+        });
+
+        /* [LIVE PASSWORD STRENGTH CALCULATOR] Type karte waqt bar ka color change karne ka logic */
+        document.getElementById('signupPassword').addEventListener('input', function() {
+            const val = this.value;
+            const container = document.getElementById('strengthContainer');
+            const bar = document.getElementById('strengthBar');
+            
+            if(val.length === 0) {
+                container.style.display = 'none'; // Khali hone par bar gayab
+                return;
+            }
+            
+            container.style.display = 'block';
+            let score = 0;
+            
+            // Rules checking blocks
+            if(val.length >= 6) score++;
+            if(val.length >= 8) score++;
+            if(/[A-Z]/.test(val)) score++;
+            if(/[0-9]/.test(val)) score++;
+            if(/[@$!%*?&#]/.test(val)) score++;
+
+            // Score ke mutabiq colors badalna (Red, Yellow, Green)
+            if(score <= 2) {
+                bar.style.width = '33%';
+                bar.className = 'password-strength-bar bg-danger'; // Bad (Red)
+            } else if(score <= 4) {
+                bar.style.width = '66%';
+                bar.className = 'password-strength-bar bg-warning'; // Medium (Yellow)
+            } else {
+                bar.style.width = '100%';
+                bar.className = 'password-strength-bar bg-success'; // Excellent (Green)
+            }
+        });
+
+
+        /* ========================================== */
+        <!-- 3. SIGNUP REGISTRATION ENGINE (LOCAL STORAGE LOGIC) -->
+        /* ========================================== */
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Page ko reload hone se rokna
+            
+            const nameEl = document.getElementById('signupName');
+            const emailEl = document.getElementById('signupEmail');
+            const phoneEl = document.getElementById('signupPhone');
+            const passEl = document.getElementById('signupPassword');
+            let isFormValid = true;
+
+            // Name check validation shuru
+            if(!regexPatterns.name.test(nameEl.value.trim())) {
+                document.getElementById('signupNameErr').style.display = 'block';
+                isFormValid = false;
+            } else { document.getElementById('signupNameErr').style.display = 'none'; }
+
+            // Email check validation
+            if(!regexPatterns.email.test(emailEl.value.trim().toLowerCase())) {
+                document.getElementById('signupEmailErr').style.display = 'block';
+                isFormValid = false;
+            } else { document.getElementById('signupEmailErr').style.display = 'none'; }
+
+            // Phone check validation
+            if(!regexPatterns.phone.test(phoneEl.value.trim())) {
+                document.getElementById('signupPhoneErr').style.display = 'block';
+                isFormValid = false;
+            } else { document.getElementById('signupPhoneErr').style.display = 'none'; }
+
+            // Strict Password check validation
+            if(!regexPatterns.passwordStrength.test(passEl.value)) {
+                document.getElementById('signupPassErr').style.display = 'block';
+                isFormValid = false;
+            } else { document.getElementById('signupPassErr').style.display = 'none'; }
+
+            // Agar saari cheezein theek hain (Form is Valid) to data save karo
+            if(isFormValid) {
+                // LocalStorage se pehle se save users uthao (agar kuch nahi mila toh empty array [] ready karo)
+                let userDatabase = JSON.parse(localStorage.getItem('usersDB')) || [];
+                
+                // Check karo ke naya email kahin pehle se register toh nahi hai
+                const userExists = userDatabase.some(user => user.email === emailEl.value.trim().toLowerCase());
+                if(userExists) {
+                    alert("Account block conflict! This email address is already registered.");
+                    return;
+                }
+
+                // Naye User ka structural data object banana
+                const newUserObj = {
+                    fullName: nameEl.value.trim(),
+                    email: emailEl.value.trim().toLowerCase(),
+                    phone: phoneEl.value.trim(),
+                    securedPasswordCredential: hashPassword(passEl.value), // Hash/Encrypt ho kar save ho raha hai
+                    accountCreatedStamp: new Date().toISOString()
+                };
+
+                // Object ko main DB array mein push kar ke LocalStorage mein convert back to string save karna
+                userDatabase.push(newUserObj);
+                localStorage.setItem('usersDB', JSON.stringify(userDatabase));
+
+                alert("Profile Created Successfully! Transitioning to Sign In.");
+                this.reset(); // Signup form khali kar do
+                document.getElementById('strengthContainer').style.display = 'none';
+                new bootstrap.Tab(document.querySelector('#login-tab')).show(); // Automatic Sign In tab par le jao
+            }
+        });
+
+
+        /* ========================================== */
+        // <!-- 4. LOGIN AUTHENTICATION ENGINE (LOCAL STORAGE MATCHING) -->
+        /* ========================================== */
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Page reload block
+            
+            const loginEmail = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const loginPass = document.getElementById('loginPassword').value;
+            let loginValid = true;
+
+            // Login inputs basic check
+            if(!regexPatterns.email.test(loginEmail)) {
+                document.getElementById('loginEmailErr').style.display = 'block';
+                loginValid = false;
+            } else { document.getElementById('loginEmailErr').style.display = 'none'; }
+
+            if(loginPass.length === 0) {
+                document.getElementById('loginPassErr').style.display = 'block';
+                loginValid = false;
+            } else { document.getElementById('loginPassErr').style.display = 'none'; }
+
+            // Agar inputs format standard ok hai toh checking shuru karo
+            if(loginValid) {
+                // LocalStorage ke data box ('usersDB') ko khol kar read karo
+                let userDatabase = JSON.parse(localStorage.getItem('usersDB')) || [];
+                
+                // Box mein us email ke user ko dhoodo (find loop)
+                const targetUserAccount = userDatabase.find(user => user.email === loginEmail);
+                
+                // Agar loop ko koi user nahi mila, toh matlab sign up nahi kiya hua pehle se
+                if(!targetUserAccount) {
+                    alert("Authentication Failed! Account not found.");
+                    return;
+                }
+
+                // Agar email mil gaya, toh uski password hash value ko fresh enter kiye hue password ke hash se match karo
+                if(targetUserAccount.securedPasswordCredential === hashPassword(loginPass)) {
+                    // Match hone par current login session maintain karne ke liye data save karo
+                    localStorage.setItem('sessionUser', JSON.stringify({
+                        name: targetUserAccount.fullName,
+                        email: targetUserAccount.email
+                    }));
+                    alert(`Welcome Securely Signed-In: Resident ${targetUserAccount.fullName}!`);
+                    window.location.href = 'index.html'; // Direct dashboard par user ko redirect kar do
+                } else {
+                    // Agar password hash match nahi hua
+                    alert("Access Denied! Incorrect security passphrase layout.");
+                }
+            }
+        });
+    </script>
+</body>
+</html>

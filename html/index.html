@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicPulse - Smart Complaint & Community Funding Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        
+        /* Premium Navbar Design */
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            color: #0284c7 !important;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #475569 !important;
+            padding: 0.5rem 1rem !important;
+            transition: color 0.2s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #0284c7 !important;
+        }
+
+        /* Hero Header Section Styling */
+        .hero-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+            position: relative;
+            color: white;
+            padding: 120px 0 100px 0;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.1;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+        .btn-primary-custom {
+            background: #0284c7;
+            border: none;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-primary-custom:hover {
+            background: #0369a1;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.6);
+            color: white;
+        }
+        .btn-outline-custom {
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-custom:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .hero-visual-badge {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Main Components Styling */
+        .card-custom {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+        .card-custom:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+        .stats-card {
+            background: white;
+            border-left: 5px solid #0284c7;
+        }
+        .btn-success-custom {
+            background-color: #10b981;
+            border-color: #10b981;
+            color: white;
+            font-weight: 600;
+        }
+        .btn-success-custom:hover {
+            background-color: #059669;
+            color: white;
+        }
+        .status-badge {
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 50px;
+        }
+        .preview-img {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 8px;
+            display: none;
+            margin-top: 10px;
+        }
+
+        /* Professional Multi-Column Footer Styling (Enhanced Visibility) */
+        .footer-custom {
+            background-color: #0f172a;
+            color: #e2e8f0; 
+            padding: 70px 0 30px 0;
+            border-top: 4px solid #0284c7;
+        }
+        .footer-text-visible {
+            color: #cbd5e1 !important; 
+            font-size: 0.95rem;
+        }
+        .footer-heading {
+            color: #ffffff !important; 
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -8px;
+            width: 40px; height: 2px;
+            background-color: #0284c7;
+        }
+        .footer-links a {
+            color: #ffffff !important; 
+            text-decoration: none;
+            transition: color 0.2s ease, padding-left 0.2s ease;
+            display: inline-block;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .footer-links a:hover {
+            color: #38bdf8 !important; 
+            padding-left: 5px;
+        }
+        .social-icons a {
+            width: 40px; height: 40px;
+            display: inline-flex;
+            align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.1); 
+            color: #ffffff !important;
+            border-radius: 50px;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .social-icons a:hover {
+            background: #0284c7;
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 25px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #cbd5e1 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand shadow-none" href="#"><i class="fa-solid fa-square-poll-horizontal me-2 text-primary"></i>CivicPulse</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="#dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#report-section">Report Issue</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#funding-section">Community Funding</a></li>
+                    
+                    <li class="nav-item ms-lg-2">
+                        <a class="nav-link fw-semibold" href="auth.html"><i class="fa-solid fa-right-to-bracket me-1"></i> Login</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-primary-custom btn-sm px-3 rounded-pill" href="auth.html?tab=signup"><i class="fa-solid fa-user-plus me-1"></i> Register</a>
+                    </li>
+                    </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center text-md-start">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-md-7">
+                    <span class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-25 px-3 py-2 rounded-pill uppercase tracking-wider small fw-bold mb-3 d-inline-block">Empowering Citizens of Karachi</span>
+                    <h1 class="display-3 hero-title fw-bold mb-3">Fix Your Neighborhood. Instantly.</h1>
+                    <p class="lead text-white-50 mb-4 fs-5">Facing broken roads, sewage leaks, or garbage piles? Report issues directly to municipal heads or initiate rapid self-help funding with your community to resolve local problems seamlessly.</p>
+                    <div class="d-grid d-sm-flex gap-3 justify-content-center justify-content-md-start">
+                        <a href="#report-section" class="btn btn-primary-custom btn-lg px-4 py-3"><i class="fa-solid fa-bullhorn me-2"></i>Report An Issue</a>
+                        
+                        <a href="auth.html" class="btn btn-outline-custom btn-lg px-4 py-3"><i class="fa-solid fa-user me-2"></i>Create Account / Login</a>
+                        </div>
+                </div>
+                <div class="col-md-5 d-none d-md-block">
+                    <div class="hero-visual-badge text-center">
+                        <i class="fa-solid fa-users-gear fa-5x text-white mb-3 opacity-75"></i>
+                        <h4 class="fw-bold text-white mb-2">Self-Help Model</h4>
+                        <p class="text-white-50 small mb-0">Encouraging local communities to step forward, coordinate actions, and build sustainable solutions together when state infrastructure lags behind.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5 pt-4">
+
+        <section id="dashboard" class="mb-5">
+            <h2 class="fw-bold mb-4"><i class="fa-solid fa-chart-simple text-primary me-2"></i>Live Neighborhood Stats (Karachi)</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card p-4 card-custom stats-card">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <h6 class="text-muted text-uppercase mb-1 small fw-bold">Complaints Lodged</h6>
+                                <h3 class="fw-bold mb-0" id="total-complaints-count">384</h3>
+                            </div>
+                            <div class="bg-light p-3 rounded-circle text-primary"><i class="fa-solid fa-folder-open fa-2x"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 card-custom stats-card" style="border-left-color: #10b981;">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <h6 class="text-muted text-uppercase mb-1 small fw-bold">Resolved Cases</h6>
+                                <h3 class="fw-bold mb-0 text-success">291</h3>
+                            </div>
+                            <div class="bg-light p-3 rounded-circle text-success"><i class="fa-solid fa-circle-check fa-2x"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 card-custom stats-card" style="border-left-color: #f59e0b;">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <h6 class="text-muted text-uppercase mb-1 small fw-bold">Self-Help Funds Raised</h6>
+                                <h3 class="fw-bold mb-0 text-warning">PKR 124,500</h3>
+                            </div>
+                            <div class="bg-light p-3 rounded-circle text-warning"><i class="fa-solid fa-wallet fa-2x"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-5">
+            <div class="col-lg-5" id="report-section">
+                <div class="card p-4 card-custom bg-white border-0 shadow-sm">
+                    <h3 class="fw-bold mb-3 text-dark"><i class="fa-solid fa-pen-to-square text-primary me-2"></i>File a New Complaint</h3>
+                    <p class="text-muted small">Provide precise details so responsible authority units or neighborhood residents can take quick action.</p>
+                    
+                    <form id="complaintForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Problem Category</label>
+                            <select class="form-select" id="problemCategory" required>
+                                <option value="" disabled selected>Select issue type...</option>
+                                <option value="Sewage & Drainage">Sewage & Drainage Overflows</option>
+                                <option value="Garbage Build-up">Garbage & Waste Accumulation</option>
+                                <option value="Broken Road">Broken Roads & Potholes</option>
+                                <option value="Streetlight Issue">Streetlight Outage</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Location Details</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="fa-solid fa-location-dot text-danger"></i></span>
+                                <input type="text" class="form-control" id="locationInput" placeholder="e.g. Street 4, Block C, Gulshan-e-Iqbal" required>
+                                <button class="btn btn-outline-secondary" type="button" id="locateMeBtn" title="Auto-detect GPS Location"><i class="fa-solid fa-crosshairs"></i></button>
+                            </div>
+                            <small class="text-muted" id="gpsStatus"></small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Upload Photo Evidence</label>
+                            <input class="form-control" type="file" id="imageUpload" accept="image/*" required>
+                            <img id="imagePreview" class="preview-img img-thumbnail" alt="Evidence Preview">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Description</label>
+                            <textarea class="form-control" id="descriptionInput" rows="3" placeholder="Explain the severity of the problem..." required></textarea>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="anonymousCheck">
+                            <label class="form-check-label text-muted small" for="anonymousCheck">
+                                File anonymously (Hide my identity)
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-custom w-100 py-2 fw-bold"><i class="fa-solid fa-paper-plane me-2"></i>Submit Report</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <h3 class="fw-bold mb-4"><i class="fa-solid fa-clock-history text-primary me-2"></i>Live Neighborhood Feed</h3>
+                <div id="complaintsFeed" class="d-flex flex-column gap-4">
+                    
+                    <div class="card p-4 card-custom bg-white shadow-sm">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <span class="badge bg-danger mb-2">Broken Road</span>
+                                <h5 class="fw-bold mb-1">Deep Dangerous Potholes on Main Crossroad</h5>
+                                <p class="text-muted small mb-0"><i class="fa-solid fa-location-dot text-danger me-1"></i> Location: Block 5, Clifton</p>
+                            </div>
+                            <span class="badge bg-warning text-dark status-badge"><i class="fa-solid fa-spinner fa-spin me-1"></i> In-Progress</span>
+                        </div>
+                        <p class="text-secondary small">Deep potholes are causing massive traffic bottlenecks and major risks of bike accidents during evening rush hours.</p>
+                        
+                        <div class="mt-3 bg-light p-3 rounded">
+                            <div class="row text-center g-2 small">
+                                <div class="col-4 text-success fw-bold"><i class="fa-solid fa-circle-check"></i><br>Reported</div>
+                                <div class="col-4 text-warning fw-bold"><i class="fa-solid fa-building-flag"></i><br>Assigned to Area Head</div>
+                                <div class="col-4 text-muted"><i class="fa-solid fa-circle"></i><br>Resolved</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="funding-section" class="card p-4 card-custom bg-white border-start border-success border-4 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <span class="badge bg-primary-custom mb-2">Sewage & Drainage</span>
+                                <h5 class="fw-bold mb-1">Severe Gutter Overflow in Alley 3</h5>
+                                <p class="text-muted small mb-0"><i class="fa-solid fa-location-dot text-danger me-1"></i> Location: Sector 11-A, North Karachi</p>
+                            </div>
+                            <span class="badge bg-info text-dark status-badge"><i class="fa-solid fa-hand-holding-dollar me-1"></i> Self-Help Funding Active</span>
+                        </div>
+                        <p class="text-secondary small">Government response has been delayed. The neighborhood council has initiated a mutual funding goal to hire private utility cleaners immediately.</p>
+                        
+                        <div class="my-3">
+                            <div class="d-flex justify-content-between small fw-bold mb-1">
+                                <span>Raised: PKR 45,000</span>
+                                <span>Target: PKR 60,000</span>
+                            </div>
+                            <div class="progress" style="height: 12px;">
+                                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" style="width: 75%;">75%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="small text-muted"><i class="fa-solid fa-users me-1"></i> 18 Residents Contributed</span>
+                            <button class="btn btn-success-custom btn-sm px-3" onclick="contributeFunds()"><i class="fa-solid fa-heart me-1"></i> Contribute PKR 500</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row g-4 justify-content-between">
+                <div class="col-xl-5 col-lg-5 col-md-12 col-sm-12">
+                    <h5 class="navbar-brand text-white mb-3 d-block" style="font-size: 1.4rem;"><i class="fa-solid fa-square-poll-horizontal text-primary me-2"></i>CivicPulse</h5>
+                    <p class="footer-text-visible pe-xl-4">CivicPulse is a professional web-based tech platform empowering small communities and residential areas across Karachi. We facilitate seamless communication between residents and responsible area heads to fast-track everyday local issues.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 footer-links">
+                    <h5 class="footer-heading">Quick Portal Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#dashboard"><i class="fa-solid fa-angle-right me-1 small text-primary"></i> Live Analytics</a></li>
+                        <li><a href="#report-section"><i class="fa-solid fa-angle-right me-1 small text-primary"></i> File a Complaint</a></li>
+                        <li><a href="#funding-section"><i class="fa-solid fa-angle-right me-1 small text-primary"></i> Micro Crowdfunding</a></li>
+                        <li><a href="auth.html"><i class="fa-solid fa-angle-right me-1 small text-primary"></i> Citizen Login / Register</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
+                    <h5 class="footer-heading">Civic Help Desk</h5>
+                    <ul class="list-unstyled footer-text-visible">
+                        <li class="mb-3"><i class="fa-solid fa-building-columns text-primary me-2"></i> Central Municipal Support Unit, Karachi, Pakistan</li>
+                        <li class="mb-3"><i class="fa-solid fa-envelope text-primary me-2"></i> support@civicpulse.pk</li>
+                        <li class="mb-3"><i class="fa-solid fa-phone text-primary me-2"></i> +92 (021) 111-248-427</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="row footer-bottom text-center text-sm-between align-items-center">
+                <div class="col-sm-6 text-sm-start mb-2 mb-sm-0">
+                    <p class="mb-0 text-white">&copy; 2026 CivicPulse Platform. All Rights Reserved.</p>
+                </div>
+                <div class="col-sm-6 text-sm-end">
+                    <span class="footer-text-visible small">Built for self-help infrastructure transparency.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
